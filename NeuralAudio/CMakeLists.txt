@@ -149,6 +149,8 @@ target_include_directories(NeuralAudio SYSTEM PRIVATE ../deps/RTNeural-NAM/waven
 target_include_directories(NeuralAudio SYSTEM PRIVATE ../deps/RTNeural/modules/Eigen)
 target_include_directories(NeuralAudio SYSTEM PRIVATE ../deps/RTNeural/modules/json)
 
+set_source_files_properties(NeuralModel.cpp PROPERTIES COMPILE_FLAGS -fno-expensive-optimizations)
+
 set_property(TARGET NeuralAudio PROPERTY POSITION_INDEPENDENT_CODE ON)
 
 add_subdirectory(../deps/RTNeural RTNeural)
